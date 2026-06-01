@@ -1,372 +1,323 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Банкетам.Нет – Пустая страница</title>
-  <style>
-    body{margin:0;padding:0;background:#fff;color:#000;font-family:sans-serif;}
-    .copy-btn{
-      position:fixed;
-      bottom:10px;
-      right:10px;
-      opacity:0.07;
-      background:#333;
-      color:#fff;
-      border:none;
-      padding:5px 10px;
-      border-radius:4px;
-      cursor:pointer;
-      font-size:12px;
-    }
-    .copy-btn:hover{opacity:0.2;}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=368,initial-scale=1.0,user-scalable=no">
+<title>Код проекта «Банкетам.Нет» – Apple Watch 8</title>
+<style>
+  body { margin: 0; padding: 20px; background: #fff; }
+  .btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 5px 0;
+    background: none;
+    border: none;
+    font-size: 13px;
+    color: #999;
+    cursor: pointer;
+    opacity: 0.07;
+  }
+  #toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translate(-50%, 60px);
+    background: #333;
+    color: #fff;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    transition: transform 0.25s;
+    pointer-events: none;
+  }
+  #toast.show { transform: translate(-50%, 0); }
+</style>
 </head>
 <body>
-  <button class="copy-btn" id="copyBtn">Copy page source</button>
-  <script>
-    document.getElementById('copyBtn').addEventListener('click', async () => {
-      try {
-        const response = await fetch(window.location.href);
-        const text = await response.text();
-        await navigator.clipboard.writeText(text);
-        alert('HTML source copied to clipboard');
-      } catch (e) {
-        alert('Failed to copy: ' + e);
-      }
-    });
-  </script>
-</body>
-</html>
+
+<button class="btn" onclick="cp('index')">index.html</button>
+<button class="btn" onclick="cp('login')">login.html</button>
+<button class="btn" onclick="cp('register')">register.html</button>
+<button class="btn" onclick="cp('dashboard')">dashboard.html</button>
+<button class="btn" onclick="cp('create')">create.html</button>
+<button class="btn" onclick="cp('admin')">admin.html</button>
+<button class="btn" onclick="cp('style')">style.css</button>
+<button class="btn" onclick="cp('appjs')">app.js</button>
+<button class="btn" onclick="cp('server')">server.js</button>
+<button class="btn" onclick="cp('sql')">init.sql</button>
+
+<div id="toast"></div>
+
+<script>
+const C = {
+
+index: `<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Код проекта «Банкетам.Нет» – Apple Watch 8</title>
-    <style>
-        body{font-family:system-ui,sans-serif;background:#fff;color:#111;margin:0;padding:0;overflow-y:auto;}
-        .file{margin:12px 8px;break-inside:avoid;}
-        h2{font-size:1.1rem;color:#333;margin:4px 0;}
-        pre{background:#f5f5f5;padding:8px;overflow-x:auto;font-size:0.8rem;line-height:1.3;white-space:pre-wrap;word-wrap:break-word;}
-        code{font-family:monospace;}
-        @media (max-width:400px){
-            body{font-size:12px;}
-            h2{font-size:1rem;}
-        }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Банкетам.Нет – Главная</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <div class="file">
-        <h2>index.html</h2>
-        <pre><code>&lt;!DOCTYPE html&gt;
-&lt;html lang=&quot;ru&quot;&gt;
-&lt;head&gt;
-    &lt;meta charset=&quot;UTF-8&quot;&gt;
-    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
-    &lt;title&gt;Банкетам.Нет – Главная&lt;/title&gt;
-    &lt;link rel=&quot;stylesheet&quot; href=&quot;css/style.css&quot;&gt;
-&lt;/head&gt;
-&lt;body&gt;
-    &lt;header&gt;
-        &lt;h1&gt;Банкетам.Нет&lt;/h1&gt;
-        &lt;nav&gt;
-            &lt;a href=&quot;login.html&quot; class=&quot;btn&quot;&gt;Войти&lt;/a&gt;
-            &lt;a href=&quot;register.html&quot; class=&quot;btn btn-outline&quot;&gt;Регистрация&lt;/a&gt;
-        &lt;/nav&gt;
-    &lt;/header&gt;
-    &lt;main&gt;
+    <header>
+        <h1>Банкетам.Нет</h1>
+        <nav>
+            <a href="login.html" class="btn">Войти</a>
+            <a href="register.html" class="btn btn-outline">Регистрация</a>
+        </nav>
+    </header>
+    <main>
+        <!-- Hero -->
+        <section class="hero">
+            <h2>Идеальный банкет начинается здесь</h2>
+            <p>Бронируйте залы, рестораны и веранды в пару кликов</p>
+        </section>
+        <!-- 2 блока с картинками -->
+        <div class="img-blocks">
+            <div class="img-block">
+                <img src="img/strizka.jpg" alt="Ресторан">
+                <div class="img-label">Ресторан и зал</div>
+            </div>
+            <div class="img-block">
+                <img src="https://placehold.co/600x400/c026d3/fff?text=Веранда" alt="Веранда">
+                <div class="img-label">Летняя и закрытая веранда</div>
+            </div>
+        </div>
+        <!-- Карточки преимуществ -->
+        <div class="grid">
+            <div class="card">
+                <h3>Широкий выбор</h3>
+                <p>Залы, рестораны, летние и закрытые веранды — под любой повод.</p>
+            </div>
+            <div class="card">
+                <h3>Удобный поиск</h3>
+                <p>Фильтры помогут быстро найти нужное помещение по дате.</p>
+            </div>
+            <div class="card">
+                <h3>Безопасные платежи</h3>
+                <p>Картой онлайн, наличными или переводом по счёту.</p>
+            </div>
+        </div>
+        <div class="auth-links">
+            <a href="login.html" class="btn">Войти в систему</a>
+            <a href="register.html" class="btn btn-outline">Зарегистрироваться</a>
+        </div>
+    </main>
+</body>
+</html>`,
 
-        &lt;!-- Hero --&gt;
-        &lt;section class=&quot;hero&quot;&gt;
-            &lt;h2&gt;Идеальный банкет начинается здесь&lt;/h2&gt;
-            &lt;p&gt;Бронируйте залы, рестораны и веранды в пару кликов&lt;/p&gt;
-        &lt;/section&gt;
-
-        &lt;!-- 2 блока с картинками --&gt;
-        &lt;div class=&quot;img-blocks&quot;&gt;
-            &lt;div class=&quot;img-block&quot;&gt;
-                &lt;img src=&quot;img/strizka.jpg&quot; alt=&quot;Ресторан&quot;&gt;
-                &lt;div class=&quot;img-label&quot;&gt;Ресторан и зал&lt;/div&gt;
-            &lt;/div&gt;
-            &lt;div class=&quot;img-block&quot;&gt;
-                &lt;img src=&quot;https://placehold.co/600x400/c026d3/fff?text=Веранда&quot; alt=&quot;Веранда&quot;&gt;
-                &lt;div class=&quot;img-label&quot;&gt;Летняя и закрытая веранда&lt;/div&gt;
-            &lt;/div&gt;
-        &lt;/div&gt;
-
-        &lt;!-- Карточки преимуществ --&gt;
-        &lt;div class=&quot;grid&quot;&gt;
-            &lt;div class=&quot;card&quot;&gt;
-                &lt;h3&gt;Широкий выбор&lt;/h3&gt;
-                &lt;p&gt;Залы, рестораны, летние и закрытые веранды — под любой повод.&lt;/p&gt;
-            &lt;/div&gt;
-            &lt;div class=&quot;card&quot;&gt;
-                &lt;h3&gt;Удобный поиск&lt;/h3&gt;
-                &lt;p&gt;Фильтры помогут быстро найти нужное помещение по дате.&lt;/p&gt;
-            &lt;/div&gt;
-            &lt;div class=&quot;card&quot;&gt;
-                &lt;h3&gt;Безопасные платежи&lt;/h3&gt;
-                &lt;p&gt;Картой онлайн, наличными или переводом по счёту.&lt;/p&gt;
-            &lt;/div&gt;
-        &lt;/div&gt;
-
-        &lt;div class=&quot;auth-links&quot;&gt;
-            &lt;a href=&quot;login.html&quot; class=&quot;btn&quot;&gt;Войти в систему&lt;/a&gt;
-            &lt;a href=&quot;register.html&quot; class=&quot;btn btn-outline&quot;&gt;Зарегистрироваться&lt;/a&gt;
-        &lt;/div&gt;
-    &lt;/main&gt;
-&lt;/body&gt;
-&lt;/html&gt;
-</code></pre>
+login: `<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход – Банкетам.Нет</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;">
+    <div class="form-box">
+        <h2>Вход</h2>
+        <form id="loginForm">
+            <div class="form-group">
+                <label>Логин</label>
+                <input type="text" name="login" required>
+            </div>
+            <div class="form-group">
+                <label>Пароль</label>
+                <input type="password" name="password" required>
+            </div>
+            <button type="submit" class="btn" style="width:100%">Войти</button>
+        </form>
+        <p class="form-footer">Нет аккаунта? <a href="register.html">Регистрация</a></p>
     </div>
+    <script src="js/app.js"><\/script>
+</body>
+</html>`,
 
-    <div class="file">
-        <h2>login.html</h2>
-        <pre><code>&lt;!DOCTYPE html&gt;
-&lt;html lang=&quot;ru&quot;&gt;
-&lt;head&gt;
-    &lt;meta charset=&quot;UTF-8&quot;&gt;
-    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
-    &lt;title&gt;Вход – Банкетам.Нет&lt;/title&gt;
-    &lt;link rel=&quot;stylesheet&quot; href=&quot;css/style.css&quot;&gt;
-&lt;/head&gt;
-&lt;body style=&quot;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;&quot;&gt;
-    &lt;div class=&quot;form-box&quot;&gt;
-        &lt;h2&gt;Вход&lt;/h2&gt;
-        &lt;form id=&quot;loginForm&quot;&gt;
-            &lt;div class=&quot;form-group&quot;&gt;
-                &lt;label&gt;Логин&lt;/label&gt;
-                &lt;input type=&quot;text&quot; name=&quot;login&quot; required&gt;
-            &lt;/div&gt;
-            &lt;div class=&quot;form-group&quot;&gt;
-                &lt;label&gt;Пароль&lt;/label&gt;
-                &lt;input type=&quot;password&quot; name=&quot;password&quot; required&gt;
-            &lt;/div&gt;
-            &lt;button type=&quot;submit&quot; class=&quot;btn&quot; style=&quot;width:100%&quot;&gt;Войти&lt;/button&gt;
-        &lt;/form&gt;
-        &lt;p class=&quot;form-footer&quot;&gt;Нет аккаунта? &lt;a href=&quot;register.html&quot;&gt;Регистрация&lt;/a&gt;&lt;/p&gt;
-    &lt;/div&gt;
-    &lt;script src=&quot;js/app.js&quot;&gt;&lt;/script&gt;
-&lt;/body&gt;
-&lt;/html&gt;
-</code></pre>
+register: `<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация – Банкетам.Нет</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;">
+    <div class="form-box">
+        <h2>Регистрация</h2>
+        <form id="registerForm">
+            <div class="form-group">
+                <label>ФИО</label>
+                <input type="text" name="fullname" required>
+            </div>
+            <div class="form-group">
+                <label>Телефон</label>
+                <input type="tel" name="phone" required>
+            </div>
+            <div class="form-group">
+                <label>E-mail</label>
+                <input type="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label>Логин</label>
+                <input type="text" id="regLogin" name="login" required>
+                <span class="error-hint">Мин. 6 символов, латиница и цифры</span>
+            </div>
+            <div class="form-group">
+                <label>Пароль</label>
+                <input type="password" id="regPass" name="password" required>
+                <span class="error-hint">Минимум 8 символов</span>
+            </div>
+            <button type="submit" class="btn" style="width:100%">Зарегистрироваться</button>
+        </form>
+        <p class="form-footer">Уже есть аккаунт? <a href="login.html">Войти</a></p>
     </div>
+    <script src="js/app.js"><\/script>
+</body>
+</html>`,
 
-    <div class="file">
-        <h2>register.html</h2>
-        <pre><code>&lt;!DOCTYPE html&gt;
-&lt;html lang=&quot;ru&quot;&gt;
-&lt;head&gt;
-    &lt;meta charset=&quot;UTF-8&quot;&gt;
-    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
-    &lt;title&gt;Регистрация – Банкетам.Нет&lt;/title&gt;
-    &lt;link rel=&quot;stylesheet&quot; href=&quot;css/style.css&quot;&gt;
-&lt;/head&gt;
-&lt;body style=&quot;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;&quot;&gt;
-    &lt;div class=&quot;form-box&quot;&gt;
-        &lt;h2&gt;Регистрация&lt;/h2&gt;
-        &lt;form id=&quot;registerForm&quot;&gt;
-            &lt;div class=&quot;form-group&quot;&gt;
-                &lt;label&gt;ФИО&lt;/label&gt;
-                &lt;input type=&quot;text&quot; name=&quot;fullname&quot; required&gt;
-            &lt;/div&gt;
-            &lt;div class=&quot;form-group&quot;&gt;
-                &lt;label&gt;Телефон&lt;/label&gt;
-                &lt;input type=&quot;tel&quot; name=&quot;phone&quot; required&gt;
-            &lt;/div&gt;
-            &lt;div class=&quot;form-group&quot;&gt;
-                &lt;label&gt;E-mail&lt;/label&gt;
-                &lt;input type=&quot;email&quot; name=&quot;email&quot; required&gt;
-            &lt;/div&gt;
-            &lt;div class=&quot;form-group&quot;&gt;
-                &lt;label&gt;Логин&lt;/label&gt;
-                &lt;input type=&quot;text&quot; id=&quot;regLogin&quot; name=&quot;login&quot; required&gt;
-                &lt;span class=&quot;error-hint&quot;&gt;Мин. 6 символов, латиница и цифры&lt;/span&gt;
-            &lt;/div&gt;
-            &lt;div class=&quot;form-group&quot;&gt;
-                &lt;label&gt;Пароль&lt;/label&gt;
-                &lt;input type=&quot;password&quot; id=&quot;regPass&quot; name=&quot;password&quot; required&gt;
-                &lt;span class=&quot;error-hint&quot;&gt;Минимум 8 символов&lt;/span&gt;
-            &lt;/div&gt;
-            &lt;button type=&quot;submit&quot; class=&quot;btn&quot; style=&quot;width:100%&quot;&gt;Зарегистрироваться&lt;/button&gt;
-        &lt;/form&gt;
-        &lt;p class=&quot;form-footer&quot;&gt;Уже есть аккаунт? &lt;a href=&quot;login.html&quot;&gt;Войти&lt;/a&gt;&lt;/p&gt;
-    &lt;/div&gt;
-    &lt;script src=&quot;js/app.js&quot;&gt;&lt;/script&gt;
-&lt;/body&gt;
-&lt;/html&gt;
-</code></pre>
+dashboard: `<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кабинет - Банкетам.Нет</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script>if (!localStorage.getItem('user')) location.href = 'login.html';<\/script>
+</head>
+<body>
+    <div class="app-container">
+        <header style="display:flex; justify-content:space-between; align-items:center;">
+            <h1>Мой Кабинет</h1>
+            <button onclick="logout()" style="background:none; border:none; color:var(--error); font-weight:bold; cursor:pointer;">Выход</button>
+        </header>
+        <main>
+            <!-- Слайдер -->
+            <div class="slider">
+                <div class="slides">
+                    <div class="slide" style="background-image: url('img/strizka.jpg');"></div>
+                    <div class="slide" style="background-image: url('https://placehold.co/400x200/a21caf/fff?text=Зал');"></div>
+                    <div class="slide" style="background-image: url('https://placehold.co/400x200/86198f/fff?text=Летняя+Веранда');"></div>
+                    <div class="slide" style="background-image: url('https://placehold.co/400x200/701a75/fff?text=Закрытая+Веранда');"></div>
+                </div>
+                <button class="slider-btn slider-prev">←</button>
+                <button class="slider-btn slider-next">→</button>
+            </div>
+            <a href="create.html" class="btn" style="margin-bottom:20px;">+ Новая заявка</a>
+            <h3>Мои заявки</h3>
+            <div id="requestsList" class="requests-grid" style="margin-top:15px;"></div>
+        </main>
+        <template id="reqTpl">
+            <div class="card">
+                <h4 data-f="venue"></h4>
+                <p class="card-meta" data-f="meta"></p>
+                <span class="badge" data-f="badge"></span>
+                <div class="rev-block" style="margin-top:8px;display:none">
+                    <p class="rev-text" style="font-size:12px;font-style:italic;display:none"></p>
+                    <input class="rev-input" placeholder="Ваш отзыв...">
+                    <button class="btn rev-btn">Отправить</button>
+                </div>
+            </div>
+        </template>
     </div>
+    <script src="js/app.js"><\/script>
+</body>
+</html>`,
 
-    <div class="file">
-        <h2>dashboard.html</h2>
-        <pre><code>&lt;!DOCTYPE html&gt;
-&lt;html lang=&quot;ru&quot;&gt;
-
-&lt;head&gt;
-    &lt;meta charset=&quot;UTF-8&quot;&gt;
-    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
-    &lt;title&gt;Кабинет - Банкетам.Нет&lt;/title&gt;
-    &lt;link rel=&quot;stylesheet&quot; href=&quot;css/style.css&quot;&gt;
-    &lt;script&gt;if (!localStorage.getItem('user')) location.href = 'login.html';&lt;/script&gt;
-&lt;/head&gt;
-
-&lt;body&gt;
-    &lt;div class=&quot;app-container&quot;&gt;
-        &lt;header style=&quot;display:flex; justify-content:space-between; align-items:center;&quot;&gt;
-            &lt;h1&gt;Мой Кабинет&lt;/h1&gt;
-            &lt;button onclick=&quot;logout()&quot;
-                style=&quot;background:none; border:none; color:var(--error); font-weight:bold; cursor:pointer;&quot;&gt;Выход&lt;/button&gt;
-        &lt;/header&gt;
-        &lt;main&gt;
-            &lt;!-- Слайдер --&gt;
-            &lt;div class=&quot;slider&quot;&gt;
-                &lt;div class=&quot;slides&quot;&gt;
-                    &lt;div class=&quot;slide&quot; style=&quot;background-image: url('img/strizka.jpg');&quot;&gt;&lt;/div&gt;
-                    &lt;div class=&quot;slide&quot;
-                        style=&quot;background-image: url('https://placehold.co/400x200/a21caf/fff?text=Зал');&quot;&gt;&lt;/div&gt;
-                    &lt;div class=&quot;slide&quot;
-                        style=&quot;background-image: url('https://placehold.co/400x200/86198f/fff?text=Летняя+Веранда');&quot;&gt;&lt;/div&gt;
-                    &lt;div class=&quot;slide&quot;
-                        style=&quot;background-image: url('https://placehold.co/400x200/701a75/fff?text=Закрытая+Веранда');&quot;&gt;&lt;/div&gt;
-                &lt;/div&gt;
-                &lt;button class=&quot;slider-btn slider-prev&quot;&gt;&larr;&lt;/button&gt;
-                &lt;button class=&quot;slider-btn slider-next&quot;&gt;&rarr;&lt;/button&gt;
-            &lt;/div&gt;
-
-            &lt;a href=&quot;create.html&quot; class=&quot;btn&quot; style=&quot;margin-bottom:20px;&quot;&gt;+ Новая заявка&lt;/a&gt;
-
-            &lt;h3&gt;Мои заявки&lt;/h3&gt;
-            &lt;div id=&quot;requestsList&quot; class=&quot;requests-grid&quot; style=&quot;margin-top:15px;&quot;&gt;&lt;/div&gt;
-        &lt;/main&gt;
-
-        &lt;template id=&quot;reqTpl&quot;&gt;
-            &lt;div class=&quot;card&quot;&gt;
-                &lt;h4 data-f=&quot;venue&quot;&gt;&lt;/h4&gt;
-                &lt;p class=&quot;card-meta&quot; data-f=&quot;meta&quot;&gt;&lt;/p&gt;
-                &lt;span class=&quot;badge&quot; data-f=&quot;badge&quot;&gt;&lt;/span&gt;
-                &lt;div class=&quot;rev-block&quot; style=&quot;margin-top:8px;display:none&quot;&gt;
-                    &lt;p class=&quot;rev-text&quot; style=&quot;font-size:12px;font-style:italic;display:none&quot;&gt;&lt;/p&gt;
-                    &lt;input class=&quot;rev-input&quot; placeholder=&quot;Ваш отзыв...&quot;&gt;
-                    &lt;button class=&quot;btn rev-btn&quot;&gt;Отправить&lt;/button&gt;
-                &lt;/div&gt;
-            &lt;/div&gt;
-        &lt;/template&gt;
-    &lt;/div&gt;
-    &lt;script src=&quot;js/app.js&quot;&gt;&lt;/script&gt;
-&lt;/body&gt;
-&lt;/html&gt;
-</code></pre>
+create: `<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оформление - Банкетам.Нет</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script>if(!localStorage.getItem('user')) location.href='login.html';<\/script>
+</head>
+<body>
+    <div class="app-container">
+        <header><h1>Оформление заявки</h1></header>
+        <main>
+            <form id="createForm">
+                <div class="form-group">
+                    <label>Выберите помещение</label>
+                    <select name="venue" required>
+                        <option value="Зал">Зал</option>
+                        <option value="Ресторан">Ресторан</option>
+                        <option value="Летняя веранда">Летняя веранда</option>
+                        <option value="Закрытая веранда">Закрытая веранда</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Дата начала</label>
+                    <input type="date" name="booking_date" required>
+                </div>
+                <div class="form-group">
+                    <label>Способ оплаты</label>
+                    <select name="payment_method" required>
+                        <option value="Картой онлайн">Картой онлайн</option>
+                        <option value="Наличными менеджеру">Наличными менеджеру</option>
+                        <option value="Перевод по счету">Перевод по счету</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn">Создать заявку</button>
+            </form>
+            <a href="dashboard.html" class="btn btn-outline" style="margin-top:15px;">Отмена</a>
+        </main>
     </div>
+    <script src="js/app.js"><\/script>
+</body>
+</html>`,
 
-    <div class="file">
-        <h2>create.html</h2>
-        <pre><code>&lt;!DOCTYPE html&gt;
-&lt;html lang=&quot;ru&quot;&gt;
-&lt;head&gt;
-    &lt;meta charset=&quot;UTF-8&quot;&gt;
-    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
-    &lt;title&gt;Оформление - Банкетам.Нет&lt;/title&gt;
-    &lt;link rel=&quot;stylesheet&quot; href=&quot;css/style.css&quot;&gt;
-    &lt;script&gt;if(!localStorage.getItem('user')) location.href='login.html';&lt;/script&gt;
-&lt;/head&gt;
-&lt;body&gt;
-    &lt;div class=&quot;app-container&quot;&gt;
-        &lt;header&gt;&lt;h1&gt;Оформление заявки&lt;/h1&gt;&lt;/header&gt;
-        &lt;main&gt;
-            &lt;form id=&quot;createForm&quot;&gt;
-                &lt;div class=&quot;form-group&quot;&gt;
-                    &lt;label&gt;Выберите помещение&lt;/label&gt;
-                    &lt;select name=&quot;venue&quot; required&gt;
-                        &lt;option value=&quot;Зал&quot;&gt;Зал&lt;/option&gt;
-                        &lt;option value=&quot;Ресторан&quot;&gt;Ресторан&lt;/option&gt;
-                        &lt;option value=&quot;Летняя веранда&quot;&gt;Летняя веранда&lt;/option&gt;
-                        &lt;option value=&quot;Закрытая веранда&quot;&gt;Закрытая веранда&lt;/option&gt;
-                    &lt;/select&gt;
-                &lt;/div&gt;
-                &lt;div class=&quot;form-group&quot;&gt;
-                    &lt;label&gt;Дата начала&lt;/label&gt;
-                    &lt;input type=&quot;date&quot; name=&quot;booking_date&quot; required&gt;
-                &lt;/div&gt;
-                &lt;div class=&quot;form-group&quot;&gt;
-                    &lt;label&gt;Способ оплаты&lt;/label&gt;
-                    &lt;select name=&quot;payment_method&quot; required&gt;
-                        &lt;option value=&quot;Картой онлайн&quot;&gt;Картой онлайн&lt;/option&gt;
-                        &lt;option value=&quot;Наличными менеджеру&quot;&gt;Наличными менеджеру&lt;/option&gt;
-                        &lt;option value=&quot;Перевод по счету&quot;&gt;Перевод по счету&lt;/option&gt;
-                    &lt;/select&gt;
-                &lt;/div&gt;
-                &lt;button type=&quot;submit&quot; class=&quot;btn&quot;&gt;Создать заявку&lt;/button&gt;
-            &lt;/form&gt;
-            &lt;a href=&quot;dashboard.html&quot; class=&quot;btn btn-outline&quot; style=&quot;margin-top:15px;&quot;&gt;Отмена&lt;/a&gt;
-        &lt;/main&gt;
-    &lt;/div&gt;
-    &lt;script src=&quot;js/app.js&quot;&gt;&lt;/script&gt;
-&lt;/body&gt;
-&lt;/html&gt;
-</code></pre>
-    </div>
-
-    <div class="file">
-        <h2>admin.html</h2>
-        <pre><code>&lt;!DOCTYPE html&gt;
-&lt;html lang=&quot;ru&quot;&gt;
-&lt;head&gt;
-    &lt;meta charset=&quot;UTF-8&quot;&gt;
-    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
-    &lt;title&gt;Админ - Банкетам.Нет&lt;/title&gt;
-    &lt;link rel=&quot;stylesheet&quot; href=&quot;css/style.css&quot;&gt;
-    &lt;script&gt;
+admin: `<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ - Банкетам.Нет</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script>
         const u = JSON.parse(localStorage.getItem('user'));
         if(!u || u.role !== 'admin') location.href='login.html';
-    &lt;/script&gt;
-&lt;/head&gt;
-&lt;body&gt;
-    &lt;div class=&quot;app-container&quot;&gt;
-        &lt;header style=&quot;display:flex; justify-content:space-between; align-items:center;&quot;&gt;
-            &lt;h1&gt;Управление&lt;/h1&gt;
-            &lt;button onclick=&quot;logout()&quot; style=&quot;background:none; border:none; color:var(--error); font-weight:bold; cursor:pointer;&quot;&gt;Выход&lt;/button&gt;
-        &lt;/header&gt;
-        &lt;main&gt;
-            &lt;div style=&quot;display:flex; justify-content:space-between; margin-bottom:15px; align-items:center;&quot;&gt;
-                &lt;label style=&quot;font-size:12px;&quot;&gt;Фильтр:&lt;/label&gt;
-                &lt;select id=&quot;filterStatus&quot; style=&quot;padding:5px; border-radius:5px; border:1px solid var(--border);&quot;&gt;
-                    &lt;option value=&quot;Все&quot;&gt;Все статусы&lt;/option&gt;
-                    &lt;option value=&quot;Новая&quot;&gt;Новая&lt;/option&gt;
-                    &lt;option value=&quot;Банкет назначен&quot;&gt;Банкет назначен&lt;/option&gt;
-                    &lt;option value=&quot;Банкет завершен&quot;&gt;Банкет завершен&lt;/option&gt;
-                &lt;/select&gt;
-            &lt;/div&gt;
-
-            &lt;div id=&quot;adminList&quot; class=&quot;requests-grid&quot;&gt;&lt;/div&gt;
-        &lt;/main&gt;
-    &lt;/div&gt;
-
-    &lt;template id=&quot;adminTpl&quot;&gt;
-        &lt;div class=&quot;card&quot;&gt;
-            &lt;p&gt;&lt;b data-f=&quot;fullname&quot;&gt;&lt;/b&gt; (&lt;span data-f=&quot;phone&quot;&gt;&lt;/span&gt;)&lt;/p&gt;
-            &lt;p class=&quot;card-meta&quot; data-f=&quot;meta&quot;&gt;&lt;/p&gt;
-            &lt;select style=&quot;padding:6px;border-radius:6px;margin-top:8px;border:1px solid #e5e7eb;width:100%&quot;&gt;
-                &lt;option&gt;Новая&lt;/option&gt;
-                &lt;option&gt;Банкет назначен&lt;/option&gt;
-                &lt;option&gt;Банкет завершен&lt;/option&gt;
-            &lt;/select&gt;
-        &lt;/div&gt;
-    &lt;/template&gt;
-
-    &lt;div style=&quot;text-align:center; margin-top:20px; font-size:12px; color:#666;&quot;&gt;
-        Страница 1 из 1 (Пагинация)
-    &lt;/div&gt;
-
-    &lt;script src=&quot;js/app.js&quot;&gt;&lt;/script&gt;
-&lt;/body&gt;
-&lt;/html&gt;
-</code></pre>
+    <\/script>
+</head>
+<body>
+    <div class="app-container">
+        <header style="display:flex; justify-content:space-between; align-items:center;">
+            <h1>Управление</h1>
+            <button onclick="logout()" style="background:none; border:none; color:var(--error); font-weight:bold; cursor:pointer;">Выход</button>
+        </header>
+        <main>
+            <div style="display:flex; justify-content:space-between; margin-bottom:15px; align-items:center;">
+                <label style="font-size:12px;">Фильтр:</label>
+                <select id="filterStatus" style="padding:5px; border-radius:5px; border:1px solid var(--border);">
+                    <option value="Все">Все статусы</option>
+                    <option value="Новая">Новая</option>
+                    <option value="Банкет назначен">Банкет назначен</option>
+                    <option value="Банкет завершен">Банкет завершен</option>
+                </select>
+            </div>
+            <div id="adminList" class="requests-grid"></div>
+        </main>
     </div>
+    <template id="adminTpl">
+        <div class="card">
+            <p><b data-f="fullname"></b> (<span data-f="phone"></span>)</p>
+            <p class="card-meta" data-f="meta"></p>
+            <select style="padding:6px;border-radius:6px;margin-top:8px;border:1px solid #e5e7eb;width:100%">
+                <option>Новая</option>
+                <option>Банкет назначен</option>
+                <option>Банкет завершен</option>
+            </select>
+        </div>
+    </template>
+    <div style="text-align:center; margin-top:20px; font-size:12px; color:#666;">Страница 1 из 1 (Пагинация)</div>
+    <script src="js/app.js"><\/script>
+</body>
+</html>`,
 
-    <div class="file">
-        <h2>style.css</h2>
-        <pre><code>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+style: `@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
 body{background:#f5f5f7;color:#333;padding:0 20px;max-width:1000px;margin:0 auto;}
 header{padding:15px 0;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd;margin-bottom:20px;}
@@ -396,13 +347,9 @@ header h1{color:#8b5cf6;font-size:20px;}
 #toast.show{transform:translate(-50%,0);}
 .auth-links, .form-footer{text-align:center;margin-top:20px;}
 .error-hint{color:red;font-size:12px;display:none;}
-.has-error .error-hint{display:block;}
-</code></pre>
-    </div>
+.has-error .error-hint{display:block;}`,
 
-    <div class="file">
-        <h2>app.js</h2>
-        <pre><code>// Toast
+appjs: `// Toast
 const toast = msg => {
     let t = document.getElementById('toast');
     if (!t) { t = document.createElement('div'); t.id = 'toast'; document.body.appendChild(t); }
@@ -423,7 +370,7 @@ const api = async (url, method = 'GET', body = null) => {
 let si = 0;
 const slides = document.querySelector('.slides');
 if (slides) {
-    const move = d => { si = (si + d + 4) % 4; slides.style.transform = `translateX(-${si * 100}%)`; };
+    const move = d => { si = (si + d + 4) % 4; slides.style.transform = \`translateX(-\${si * 100}%)\`; };
     document.querySelector('.slider-next').onclick = () => move(1);
     document.querySelector('.slider-prev').onclick = () => move(-1);
     setInterval(() => move(1), 3000);
@@ -473,13 +420,13 @@ const rl = document.getElementById('requestsList');
 if (rl && user) {
     const tpl = document.getElementById('reqTpl');
     const load = async () => {
-        const reqs = await api(`/api/requests/${user.id}`);
+        const reqs = await api(\`/api/requests/\${user.id}\`);
         rl.innerHTML = '';
         reqs.forEach(r => {
             const card = tpl.content.cloneNode(true);
             const statusKey = r.status.split(' ')[1] || r.status;
             card.querySelector('[data-f=venue]').textContent = r.venue;
-            card.querySelector('[data-f=meta]').textContent = `${r.booking_date} · ${r.payment_method}`;
+            card.querySelector('[data-f=meta]').textContent = \`\${r.booking_date} · \${r.payment_method}\`;
             const badge = card.querySelector('[data-f=badge]');
             badge.textContent = r.status;
             badge.classList.add('status-' + statusKey);
@@ -497,7 +444,7 @@ if (rl && user) {
                     btn.onclick = async () => {
                         const v = block.querySelector('.rev-input').value;
                         if (!v) return;
-                        await api(`/api/requests/${r.id}/review`, 'PUT', { review: v });
+                        await api(\`/api/requests/\${r.id}/review\`, 'PUT', { review: v });
                         toast('Отзыв сохранён'); load();
                     };
                 }
@@ -519,11 +466,11 @@ if (al && user?.role === 'admin') {
             const card = tpl.content.cloneNode(true);
             card.querySelector('[data-f=fullname]').textContent = r.fullname;
             card.querySelector('[data-f=phone]').textContent = r.phone;
-            card.querySelector('[data-f=meta]').textContent = `${r.venue} · ${r.booking_date}`;
+            card.querySelector('[data-f=meta]').textContent = \`\${r.venue} · \${r.booking_date}\`;
             const sel = card.querySelector('select');
             sel.value = r.status;
             sel.onchange = async () => {
-                await api(`/api/admin/requests/${r.id}`, 'PUT', { status: sel.value });
+                await api(\`/api/admin/requests/\${r.id}\`, 'PUT', { status: sel.value });
                 toast('Статус: ' + sel.value);
             };
             al.appendChild(card);
@@ -534,13 +481,9 @@ if (al && user?.role === 'admin') {
         const v = e.target.value;
         render(v === 'Все' ? all : all.filter(r => r.status === v));
     });
-}
-</code></pre>
-    </div>
+}`,
 
-    <div class="file">
-        <h2>server.js</h2>
-        <pre><code>const express = require('express');
+server: `const express = require('express');
 const sqlite3 = require('sqlite3').verbose();
 const path = require('path');
 const fs = require('fs');
@@ -595,7 +538,7 @@ app.put('/api/requests/:id/review', (req, res) => {
 
 // АДМИН
 app.get('/api/admin/requests', (req, res) => {
-    db.all(`SELECT r.*, u.fullname, u.phone FROM requests r JOIN users u ON r.user_id = u.id ORDER BY r.created_at DESC`, (err, rows) => res.json(rows));
+    db.all(\`SELECT r.*, u.fullname, u.phone FROM requests r JOIN users u ON r.user_id = u.id ORDER BY r.created_at DESC\`, (err, rows) => res.json(rows));
 });
 
 app.put('/api/admin/requests/:id', (req, res) => {
@@ -605,13 +548,9 @@ app.put('/api/admin/requests/:id', (req, res) => {
     });
 });
 
-app.listen(3000, () => console.log('Server running on port 3000'));
-</code></pre>
-    </div>
+app.listen(3000, () => console.log('Server running on port 3000'));`,
 
-    <div class="file">
-        <h2>init.sql</h2>
-        <pre><code>-- Пользователи
+sql: `-- Пользователи
 CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     login TEXT UNIQUE NOT NULL,
@@ -686,8 +625,18 @@ INSERT OR IGNORE INTO venues (name, type, capacity, price_per_hour) VALUES
 
 -- Администратор
 INSERT OR IGNORE INTO users (login, password, fullname, phone, email, role)
-VALUES ('Admin26', 'Demo20', 'Администратор', '+70000000000', 'admin@banketam.net', 'admin');
-</code></pre>
-    </div>
+VALUES ('Admin26', 'Demo20', 'Администратор', '+70000000000', 'admin@banketam.net', 'admin');`
+
+};
+
+function cp(key) {
+    navigator.clipboard.writeText(C[key]).then(() => {
+        const t = document.getElementById('toast');
+        t.textContent = '✓ ' + key;
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 1500);
+    });
+}
+</script>
 </body>
 </html>
